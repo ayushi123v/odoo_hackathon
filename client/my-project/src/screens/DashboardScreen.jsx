@@ -11,55 +11,58 @@ export default function DshboardScreen() {
 
   return (
     <div className="space-y-8">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900">Asset & Maintenance Operations</h1>
-          <p className="text-slate-500 mt-1">Global monitoring portal sync state: Live 🟢</p>
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900">Today's Overview</h1>
+          <p className="text-slate-500 mt-2">Snapshot of asset availability, booking activity, and upcoming returns.</p>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {cards.map((card, i) => (
-          <div key={i} className="bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm flex items-center justify-between hover:shadow-md transition-shadow">
-            <div>
-              <p className="text-xs font-bold text-slate-400 uppercase">{card.title}</p>
-              <h2 className="text-3xl font-extrabold text-slate-900 mt-2">{card.value}</h2>
-              <p className="text-xs text-slate-500 mt-1">{card.desc}</p>
-            </div>
-            <div className={`p-4 rounded-2xl ${card.bg}`}>{card.icon}</div>
-          </div>
-        ))}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="bg-white rounded-3xl border border-slate-200/70 px-5 py-6 shadow-sm">
+          <p className="text-xs uppercase tracking-[0.25em] font-semibold text-slate-500">Available</p>
+          <h2 className="text-3xl font-bold text-slate-900 mt-4">128</h2>
+        </div>
+        <div className="bg-white rounded-3xl border border-slate-200/70 px-5 py-6 shadow-sm">
+          <p className="text-xs uppercase tracking-[0.25em] font-semibold text-slate-500">Allocated</p>
+          <h2 className="text-3xl font-bold text-slate-900 mt-4">76</h2>
+        </div>
+        <div className="bg-white rounded-3xl border border-slate-200/70 px-5 py-6 shadow-sm">
+          <p className="text-xs uppercase tracking-[0.25em] font-semibold text-slate-500">Available</p>
+          <h2 className="text-3xl font-bold text-slate-900 mt-4">4</h2>
+        </div>
+        <div className="bg-white rounded-3xl border border-slate-200/70 px-5 py-6 shadow-sm">
+          <p className="text-xs uppercase tracking-[0.25em] font-semibold text-slate-500">Active Bookings</p>
+          <h2 className="text-3xl font-bold text-slate-900 mt-4">9</h2>
+        </div>
+        <div className="bg-white rounded-3xl border border-slate-200/70 px-5 py-6 shadow-sm">
+          <p className="text-xs uppercase tracking-[0.25em] font-semibold text-slate-500">Pending Transfers</p>
+          <h2 className="text-3xl font-bold text-slate-900 mt-4">3</h2>
+        </div>
+        <div className="bg-white rounded-3xl border border-slate-200/70 px-5 py-6 shadow-sm">
+          <p className="text-xs uppercase tracking-[0.25em] font-semibold text-slate-500">Upcoming Returns</p>
+          <h2 className="text-3xl font-bold text-slate-900 mt-4">12</h2>
+        </div>
       </div>
 
-      {/* QUICK SYSTEM STATUS */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm">
-        <h3 className="font-bold text-slate-800 mb-4 flex items-center gap-2">
-          <BarChart3 className="w-5 h-5 text-odoo-purple" /> System Efficiency Metrics
-        </h3>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-slate-50 p-4 rounded-xl">
-            <span className="text-xs text-slate-500">Asset Health Status</span>
-            <div className="w-full bg-slate-200 h-2 rounded-full mt-2 overflow-hidden">
-              <div className="bg-emerald-500 h-full w-[94%]" />
-            </div>
-            <span className="text-xs font-bold text-emerald-600 block mt-1">94% Healthy</span>
-          </div>
+      <div className="bg-rose-100 border border-rose-200 text-rose-700 rounded-3xl px-6 py-4 font-semibold">
+        3 assets overdue for return - flagged for follow-up
+      </div>
 
-          <div className="bg-slate-50 p-4 rounded-xl">
-            <span className="text-xs text-slate-500">Scheduled Audits Complete</span>
-            <div className="w-full bg-slate-200 h-2 rounded-full mt-2 overflow-hidden">
-              <div className="bg-blue-500 h-full w-[80%]" />
-            </div>
-            <span className="text-xs font-bold text-blue-600 block mt-1">80% Checked</span>
-          </div>
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <button className="rounded-2xl border border-slate-300 bg-white py-3 text-sm font-semibold text-slate-900 hover:bg-slate-50 transition">+ Register Asset</button>
+          <button className="rounded-2xl border border-slate-300 bg-white py-3 text-sm font-semibold text-slate-900 hover:bg-slate-50 transition">Book Resource</button>
+          <button className="rounded-2xl border border-slate-300 bg-white py-3 text-sm font-semibold text-slate-900 hover:bg-slate-50 transition">Raise Requests</button>
+        </div>
+      </div>
 
-          <div className="bg-slate-50 p-4 rounded-xl">
-            <span className="text-xs text-slate-500">Inventory Sync SLA</span>
-            <div className="w-full bg-slate-200 h-2 rounded-full mt-2 overflow-hidden">
-              <div className="bg-purple-500 h-full w-[99%]" />
-            </div>
-            <span className="text-xs font-bold text-purple-600 block mt-1">99.8% Compliant</span>
-          </div>
+      <div className="bg-white rounded-3xl border border-slate-200/70 p-6 shadow-sm">
+        <h2 className="text-xl font-bold text-slate-900">Recent Activity</h2>
+        <div className="mt-4 space-y-3 text-sm text-slate-600">
+          <p>Laptop AF-0114 - allocated to Priya Shah - IT dept</p>
+          <p>Room B2 - booking confirmed - 2:00 to 3:00 PM</p>
+          <p>Projector AF-0062 - maintenance resolved</p>
         </div>
       </div>
     </div>

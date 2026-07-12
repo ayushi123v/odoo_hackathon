@@ -1,51 +1,92 @@
-import React from 'react';
-import { Save, Building2, Globe, ShieldCheck } from 'lucide-react';
+import React, { useState } from 'react';
+import { Plus, CheckCircle2, Circle } from 'lucide-react';
 
 export default function OrgSetupScreen() {
+  const [activeTab, setActiveTab] = useState('departments');
+  const tabs = [
+    { id: 'departments', label: 'Departments' },
+    { id: 'categories', label: 'Categories' },
+    { id: 'employee', label: 'Employee' },
+  ];
+
   return (
-    <div className="space-y-6 max-w-4xl">
+    <div className="space-y-6 max-w-6xl">
       <div>
-        <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">Organization Profile</h1>
-        <p className="text-slate-500 mt-1">Configure company details and global asset control variables.</p>
+        <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">Organization setup</h1>
+        <p className="text-slate-500 mt-1">Admin only screen to manage departments, categories, and employee groups.</p>
       </div>
 
-      <div className="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm space-y-6">
-        <div className="flex gap-4 items-center border-b pb-4">
-          <Building2 className="w-6 h-6 text-odoo-purple" />
-          <h3 className="text-lg font-bold text-slate-800">Primary Company Information</h3>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="space-y-2">
-            <label className="text-xs font-bold text-slate-500 uppercase">Legal Entity Name</label>
-            <input type="text" defaultValue="Odoo Labs Global Ltd" className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm" />
+      <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div className="flex flex-wrap gap-3">
+            {tabs.map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`rounded-2xl border px-4 py-2 text-sm font-semibold transition ${
+                  activeTab === tab.id
+                    ? 'bg-odoo-purple text-white border-odoo-purple'
+                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
 
-          <div className="space-y-2">
-            <label className="text-xs font-bold text-slate-500 uppercase">Primary Domain</label>
-            <input type="text" defaultValue="https://odoolabs.co" className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm" />
-          </div>
+          <button className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
+            <Plus className="w-4 h-4" /> Add
+          </button>
         </div>
 
-        <div className="flex gap-4 items-center border-b pb-4 pt-6">
-          <ShieldCheck className="w-6 h-6 text-emerald-500" />
-          <h3 className="text-lg font-bold text-slate-800">Governance Settings</h3>
+        <div className="overflow-x-auto">
+          <table className="min-w-full text-left text-sm text-slate-700">
+            <thead>
+              <tr className="border-b border-slate-200">
+                <th className="px-4 py-3 font-semibold">Department</th>
+                <th className="px-4 py-3 font-semibold">Head</th>
+                <th className="px-4 py-3 font-semibold">Parent Dept</th>
+                <th className="px-4 py-3 font-semibold">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-slate-100">
+                <td className="px-4 py-4">Engineering</td>
+                <td className="px-4 py-4">Aditi Rao</td>
+                <td className="px-4 py-4">—</td>
+                <td className="px-4 py-4">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700">
+                    <CheckCircle2 className="w-3.5 h-3.5" /> Active
+                  </span>
+                </td>
+              </tr>
+              <tr className="border-b border-slate-100">
+                <td className="px-4 py-4">Facilities</td>
+                <td className="px-4 py-4">Rohan Mehta</td>
+                <td className="px-4 py-4">—</td>
+                <td className="px-4 py-4">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700">
+                    <CheckCircle2 className="w-3.5 h-3.5" /> Active
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td className="px-4 py-4">Field ops (east)</td>
+                <td className="px-4 py-4">Sana Iqbal</td>
+                <td className="px-4 py-4">Field Ops</td>
+                <td className="px-4 py-4">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+                    <Circle className="w-3.5 h-3.5" /> Inactive
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
-        <div className="space-y-4">
-          <label className="flex items-center gap-3">
-            <input type="checkbox" defaultChecked className="rounded border-slate-300 text-odoo-purple focus:ring-odoo-purple" />
-            <span className="text-sm text-slate-600">Enable automatic physical tag mapping on checkout (Mandatory verification)</span>
-          </label>
-          <label className="flex items-center gap-3">
-            <input type="checkbox" defaultChecked className="rounded border-slate-300 text-odoo-purple focus:ring-odoo-purple" />
-            <span className="text-sm text-slate-600">Force immediate maintenance alerts on failed asset self-audits</span>
-          </label>
+        <div className="mt-6 border-t border-slate-200 pt-4 text-sm text-slate-500">
+          Editing a department here also drives the picklist in Screen 4 &amp; 5.
         </div>
-
-        <button className="flex items-center gap-2 px-5 py-2.5 bg-odoo-purple hover:bg-odoo-dark text-white font-bold text-sm rounded-xl transition-all shadow-md">
-          <Save className="w-4 h-4" /> Save Configuration
-        </button>
       </div>
     </div>
   );
