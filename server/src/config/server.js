@@ -9,7 +9,7 @@ const startServer = async () => {
   try {
     // Connect to database
     await connectDB();
-
+    // server side
     const server = app.listen(PORT, HOST, () => {
       console.log(` AssetFlow server running on http://${HOST}:${PORT}`);
       console.log(` Environment: ${process.env.NODE_ENV ?? "development"}`);
