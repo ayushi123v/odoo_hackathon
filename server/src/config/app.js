@@ -8,9 +8,13 @@ import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 import authRoutes from "./routes/authRoutes.js";
 import allocationRoutes from "./routes/allocationRoutes.js";
 import bookingRoutes from "./routes/bookingRoutes.js";
+import organizationRoutes from "./routes/organizationRoutes.js";
+import assetRoutes from "./routes/assetRoutes.js";
+import maintenanceRoutes from "./routes/maintenanceRoutes.js";
+import dashboardRoutes from "./routes/dashboardRoutes.js";
+import notificationRoutes from "./routes/notificationRoutes.js";
 
 const app = express();
-
 
 app.use(
   helmet({
@@ -21,7 +25,7 @@ app.use(
         imgSrc: ["'self'", "data:", "https:"],
       },
     },
-    crossOriginEmbedderPolicy: false, // Relax for API use
+    crossOriginEmbedderPolicy: false,
   })
 );
 
@@ -38,28 +42,24 @@ app.use(
         callback(new Error(`CORS: Origin ${origin} not allowed`));
       }
     },
-    credentials: true,    // Required for cookies (refresh token)
+    credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
     exposedHeaders: ["X-Total-Count"],
   })
 );
 
-
-
-app.use(cookieParser());                                // Parse HttpOnly cookies
-
-app.use(express.json({ limit: "10mb" }));               // Parse JSON body (limit prevents abuse)
+app.use(cookieParser());
+app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 
 if (process.env.NODE_ENV === "production") {
   app.set("trust proxy", 1);
 }
 
-
 const globalLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 500,                  // 500 requests per 15 min per IP
+  windowMs: 15 * 60 * 1000,
+  max: 500,
   message: {
     success: false,
     message: "Too many requests. Please slow down.",
@@ -70,7 +70,6 @@ const globalLimiter = rateLimit({
 
 app.use(globalLimiter);
 
-
 app.get("/health", (req, res) => {
   res.status(200).json({
     status: "ok",
@@ -80,12 +79,14 @@ app.get("/health", (req, res) => {
   });
 });
 
-
-
 app.use("/api/auth", authRoutes);
 app.use("/api/allocations", allocationRoutes);
 app.use("/api/bookings", bookingRoutes);
-
+app.use("/api/organization", organizationRoutes);
+app.use("/api/assets", assetRoutes);
+app.use("/api/maintenance", maintenanceRoutes);
+app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/notifications", notificationRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
