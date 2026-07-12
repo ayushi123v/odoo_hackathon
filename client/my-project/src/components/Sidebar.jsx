@@ -7,14 +7,14 @@ import {
 export default function Sidebar({ activeScreen, setActiveScreen, role, onLogout }) {
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard', icon: <LayoutDashboard className="w-5 h-5" /> },
-    { id: 'assets', label: 'Asset Directory', icon: <Building className="w-5 h-5" /> },
-    { id: 'allocations', label: 'Allocations', icon: <Users className="w-5 h-5" /> },
-    { id: 'bookings', label: 'Bookings', icon: <Calendar className="w-5 h-5" /> },
+    { id: 'orgSetup', label: 'Organization setup', icon: <Settings className="w-5 h-5" />, roles: ['admin'] },
+    { id: 'assets', label: 'Assets', icon: <Building className="w-5 h-5" /> },
+    { id: 'allocations', label: 'Allocation & Transfer', icon: <Users className="w-5 h-5" /> },
+    { id: 'bookings', label: 'Resource Booking', icon: <Calendar className="w-5 h-5" /> },
     { id: 'maintenance', label: 'Maintenance', icon: <Wrench className="w-5 h-5" /> },
-    { id: 'audit', label: 'Audits', icon: <CheckSquare className="w-5 h-5" />, roles: ['admin', 'auditor'] },
+    { id: 'audit', label: 'Audit', icon: <CheckSquare className="w-5 h-5" />, roles: ['admin', 'auditor'] },
     { id: 'reports', label: 'Reports', icon: <FileText className="w-5 h-5" />, roles: ['admin', 'auditor'] },
     { id: 'notifications', label: 'Notifications', icon: <Bell className="w-5 h-5" /> },
-    { id: 'orgSetup', label: 'Org Setup', icon: <Settings className="w-5 h-5" />, roles: ['admin'] },
   ];
 
   return (

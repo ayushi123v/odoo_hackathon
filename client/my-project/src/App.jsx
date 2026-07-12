@@ -4,6 +4,8 @@ import RoleSwitcher from './components/RoleSwitcher';
 
 // Screens imports
 import LoginScreen from './screens/LoginScreen';
+import SignupScreen from './screens/SignupScreen';
+import ForgotPasswordScreen from './screens/ForgotPasswordScreen';
 import OrgSetupScreen from './screens/OrgSetupScreen';
 import DshboardScreen from './screens/DashboardScreen';
 import AssetDirectoryScreen from './screens/AssetDirectoryScreen';
@@ -16,6 +18,7 @@ import ReportScreen from './screens/ReportScreen';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(true); // Pre-authenticate for instant review
+  const [authMode, setAuthMode] = useState('login');
   const [activeScreen, setActiveScreen] = useState('dashboard');
   const [role, setRole] = useState('admin');
 
@@ -25,8 +28,21 @@ function App() {
     }
   };
 
+  const handleSignup = (name, email, password) => {
+    if (name && email && password) {
+      setIsAuthenticated(true);
+    }
+  };
+
+  const handleSendReset = (email) => {
+    if (email) {
+      setAuthMode('login');
+    }
+  };
+
   const handleLogout = () => {
     setIsAuthenticated(false);
+    setAuthMode('login');
   };
 
   // Render logic map
@@ -35,7 +51,7 @@ function App() {
       case 'dashboard':
         return <DshboardScreen />;
       case 'orgSetup':
-        return <OrgSetupScreen />;
+        return role === 'admin' ? <OrgSetupScreen /> : <div className="rounded-3xl bg-white p-10 border border-slate-200 shadow-sm text-center text-slate-500">Access denied. Organization setup is available to admin only.</div>;
       case 'assets':
         return <AssetDirectoryScreen />;
       case 'allocations':
@@ -56,7 +72,21 @@ function App() {
   };
 
   if (!isAuthenticated) {
-    return <LoginScreen onLogin={handleLogin} />;
+    if (authMode === 'signup') {
+      return <SignupScreen onSignup={handleSignup} onSwitchToLogin={() => setAuthMode('login')} />;
+    }
+
+    if (authMode === 'forgot') {
+      return <ForgotPasswordScreen onSendReset={handleSendReset} onBackToLogin={() => setAuthMode('login')} />;
+    }
+
+    return (
+      <LoginScreen
+        onLogin={handleLogin}
+        onSwitchToSignup={() => setAuthMode('signup')}
+        onSwitchToForgot={() => setAuthMode('forgot')}
+      />
+    );
   }
 
   return (
