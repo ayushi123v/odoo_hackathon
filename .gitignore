@@ -47,3 +47,6 @@ pids/
 *.swp
 *.swo
 *.bak
+
+coverage/
+.nyc_output
