@@ -4,8 +4,8 @@ import {
   markAsRead,
   markAllAsRead,
   getUnreadCount,
-} from "../controllers/notificationController.js";
-import { authenticate } from "../middleware/authMiddleware.js";
+} from "../../controllers/notificationController.js";
+import { authenticate } from "../../middleware/authMiddleware.js";
 
 const router = express.Router();
 router.use(authenticate);
