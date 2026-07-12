@@ -3,9 +3,9 @@ import {
   raiseMaintenanceRequest,
   actionMaintenanceRequest,
   getMaintenanceRequests,
-} from "../controllers/maintenanceController.js";
-import { authenticate } from "../middleware/authMiddleware.js";
-import { requireRole } from "../middleware/roleMiddleware.js";
+} from "../../controllers/maintenanceController.js";
+import { authenticate } from "../../middleware/authMiddleware.js";
+import { requireRole } from "../../middleware/roleMiddleware.js";
 
 const router = express.Router();
 router.use(authenticate);

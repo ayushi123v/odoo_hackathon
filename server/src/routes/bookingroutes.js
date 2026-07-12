@@ -5,9 +5,9 @@ import {
   getAssetCalendar,
   cancelBooking,
   rescheduleBooking,
-} from "../controllers/bookingController.js";
-import { authenticate } from "../middleware/authMiddleware.js";
-import { requireRole } from "../middleware/roleMiddleware.js";
+} from "../../controllers/bookingController.js";
+import { authenticate } from "../../middleware/authMiddleware.js";
+import { requireRole } from "../../middleware/roleMiddleware.js";
 
 const router = express.Router();
 

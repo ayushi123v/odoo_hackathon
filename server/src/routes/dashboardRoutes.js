@@ -4,8 +4,8 @@ import {
   getOverdueAllocations,
   getRecentActivity,
   getUpcomingReturns,
-} from "../controllers/dashboardController.js";
-import { authenticate } from "../middleware/authMiddleware.js";
+} from "../../controllers/dashboardController.js";
+import { authenticate } from "../../middleware/authMiddleware.js";
 
 const router = express.Router();
 router.use(authenticate);
